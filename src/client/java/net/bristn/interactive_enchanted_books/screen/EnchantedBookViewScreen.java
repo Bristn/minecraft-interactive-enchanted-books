@@ -108,7 +108,7 @@ public class EnchantedBookViewScreen extends Screen {
         }
 
         var mouseX = graphics.mouseX();
-        var mouseY = graphics.mouseX();
+        var mouseY = graphics.mouseY();
         var page = pages.get(this.currentPage);
         this.echoInfoPanel.drawPanel(graphics, mouseX, mouseY, this.width);
         this.particleInfoPanel.drawPanel(graphics, mouseX, mouseY, this.width, page.particleId());
