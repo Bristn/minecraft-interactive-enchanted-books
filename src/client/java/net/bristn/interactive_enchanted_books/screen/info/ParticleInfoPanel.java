@@ -9,12 +9,15 @@ import net.bristn.interactive_enchanted_books.mixin.ParticleResourcesAccessor;
 import net.bristn.interactive_enchanted_books.screen.EnchantedBookViewScreenRenderer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.SpriteSet;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Item.TooltipContext;
 import net.minecraft.world.item.Items;
@@ -40,7 +43,7 @@ public class ParticleInfoPanel {
     private boolean showPanel;
     private TooltipContext context;
     private Font font;
-    private final Map<Identifier, SpriteSet> particleSpriteSets;
+    private final Map<ResourceKey<ParticleProvider<?>>, SpriteSet> particleSpriteSets;
 
     public ParticleInfoPanel() {
         this.showPanel = false;
@@ -81,8 +84,8 @@ public class ParticleInfoPanel {
         }
 
         // Draw the background
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, x, y, 0.0F, 0.0F, InfoButton.WIDTH, CONTAINER_HEIGHT,
-                InfoButton.WIDTH, CONTAINER_HEIGHT);
+        graphics.blit(GuiPipeline.TEXTURED, BACKGROUND, x, y, 0.0F, 0.0F, InfoButton.WIDTH, CONTAINER_HEIGHT, InfoButton.WIDTH,
+                CONTAINER_HEIGHT);
         x += 15;
         y += 6;
 
@@ -101,7 +104,7 @@ public class ParticleInfoPanel {
         }
 
         y += slotSize * 2 + caretSize + 2;
-        graphics.blit(RenderPipelines.GUI_TEXTURED, PLUS, x, y, 0.0F, 0.0F, slotSize, slotSize, slotSize, slotSize);
+        graphics.blit(GuiPipeline.TEXTURED, PLUS, x, y, 0.0F, 0.0F, slotSize, slotSize, slotSize, slotSize);
         y += plusSize + 2;
 
         // Draw the bookshelf part
@@ -126,7 +129,7 @@ public class ParticleInfoPanel {
         // Draw the first item
         {
             var stack = inputA.item().getDefaultInstance();
-            graphics.blit(RenderPipelines.GUI_TEXTURED, INPUT_SLOT, x, y, 0.0F, 0.0F, inSize, inSize, inSize, inSize);
+            graphics.blit(GuiPipeline.TEXTURED, INPUT_SLOT, x, y, 0.0F, 0.0F, inSize, inSize, inSize, inSize);
             graphics.item(stack, x + 1, y + 1);
 
             if (mouseX > x && mouseX < x + inSize) {
@@ -143,13 +146,13 @@ public class ParticleInfoPanel {
 
         // Draw the caret
         y += inSize;
-        graphics.blit(RenderPipelines.GUI_TEXTURED, CARET_DOWN, x + 5, y, 0.0F, 0.0F, caretSize, caretSize, caretSize, caretSize);
+        graphics.blit(GuiPipeline.TEXTURED, CARET_DOWN, x + 5, y, 0.0F, 0.0F, caretSize, caretSize, caretSize, caretSize);
         y += caretSize;
 
         // Draw the second item
         {
             var stack = inputB.item().getDefaultInstance();
-            graphics.blit(RenderPipelines.GUI_TEXTURED, INPUT_SLOT, x, y, 0.0F, 0.0F, inSize, inSize, inSize, inSize);
+            graphics.blit(GuiPipeline.TEXTURED, INPUT_SLOT, x, y, 0.0F, 0.0F, inSize, inSize, inSize, inSize);
             graphics.item(stack, x + 1, y + 1);
 
             if (mouseX > x && mouseX < x + inSize) {
@@ -171,9 +174,10 @@ public class ParticleInfoPanel {
      */
     private void drawParticleTexture(GuiGraphicsExtractor graphics, int x, int y, Identifier particleId, int mouseX, int mouseY) {
         var iconSize = 16;
+        var particleKey = ResourceKey.create(ClientRegistries.PARTICLE_PROVIDER, particleId);
 
         // Draw the particle texture
-        var spriteSet = particleSpriteSets.get(particleId);
+        var spriteSet = particleSpriteSets.get(particleKey);
         var sprite = spriteSet.first();
         graphics.blit(sprite.atlasLocation(), //
                 x, y, // Top left position

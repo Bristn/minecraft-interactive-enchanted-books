@@ -38,7 +38,7 @@ public class LecternEnchantedBookMenu extends AbstractContainerMenu {
         this.lectern = lectern;
         this.lecternData = lecternData;
 
-        this.addSlot(new Slot(lectern, 0, 0, 0) {
+        this.addSlot(new Slot(lectern, 0, 0, 0, net.minecraft.world.inventory.Slot.Section.INVENTORY) {
             @Override
             public void setChanged() {
                 super.setChanged();

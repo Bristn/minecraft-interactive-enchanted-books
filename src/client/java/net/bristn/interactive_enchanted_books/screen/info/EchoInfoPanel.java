@@ -7,7 +7,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
@@ -96,8 +96,8 @@ public class EchoInfoPanel {
     private void drawTwoIngredientRecipe(GuiGraphicsExtractor graphics, int x, int y, ItemWithTooltip inputA,
             ItemWithTooltip inputB, ItemWithTooltip output, int mouseX, int mouseY) {
 
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, x, y, 0.0F, 0.0F, InfoButton.WIDTH, CONTAINER_HEIGHT,
-                InfoButton.WIDTH, CONTAINER_HEIGHT);
+        graphics.blit(GuiPipeline.TEXTURED, BACKGROUND, x, y, 0.0F, 0.0F, InfoButton.WIDTH, CONTAINER_HEIGHT, InfoButton.WIDTH,
+                CONTAINER_HEIGHT);
         x += 6;
         y += 6;
 
@@ -108,7 +108,7 @@ public class EchoInfoPanel {
         // Draw the first item
         {
             var stack = inputA.item().getDefaultInstance();
-            graphics.blit(RenderPipelines.GUI_TEXTURED, INPUT_SLOT, x, y, 0.0F, 0.0F, inSize, inSize, inSize, inSize);
+            graphics.blit(GuiPipeline.TEXTURED, INPUT_SLOT, x, y, 0.0F, 0.0F, inSize, inSize, inSize, inSize);
             graphics.item(stack, x + 1, y + 1);
 
             if (mouseX > x && mouseX < x + inSize) {
@@ -127,7 +127,7 @@ public class EchoInfoPanel {
         {
             var stack = inputB.item().getDefaultInstance();
             var newX = x + inSize;
-            graphics.blit(RenderPipelines.GUI_TEXTURED, INPUT_SLOT, newX, y, 0.0F, 0.0F, inSize, inSize, inSize, inSize);
+            graphics.blit(GuiPipeline.TEXTURED, INPUT_SLOT, newX, y, 0.0F, 0.0F, inSize, inSize, inSize, inSize);
             graphics.item(stack, newX + 1, y + 1);
 
             if (mouseX > newX && mouseX < newX + inSize) {
@@ -145,8 +145,7 @@ public class EchoInfoPanel {
         {
             y += inSize;
             var middleX = x + inSize - iconSize / 2;
-            graphics.blit(RenderPipelines.GUI_TEXTURED, ARROW_DOWN, middleX, y, 0.0F, 0.0F, iconSize, iconSize, iconSize,
-                    iconSize);
+            graphics.blit(GuiPipeline.TEXTURED, ARROW_DOWN, middleX, y, 0.0F, 0.0F, iconSize, iconSize, iconSize, iconSize);
             y += iconSize;
         }
 
@@ -154,7 +153,7 @@ public class EchoInfoPanel {
         {
             var stack = output.item().getDefaultInstance();
             var newX = x + (inSize * 2 - outSize) / 2 + 1;
-            graphics.blit(RenderPipelines.GUI_TEXTURED, OUTPUT_SLOT, newX, y, 0.0F, 0.0F, outSize, outSize, outSize, outSize);
+            graphics.blit(GuiPipeline.TEXTURED, OUTPUT_SLOT, newX, y, 0.0F, 0.0F, outSize, outSize, outSize, outSize);
             graphics.item(stack, newX + 4, y + 4);
 
             if (mouseX > newX && mouseX < newX + outSize) {

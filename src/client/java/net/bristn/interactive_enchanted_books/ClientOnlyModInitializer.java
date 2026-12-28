@@ -13,7 +13,9 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
 import net.fabricmc.fabric.api.tag.client.v1.ClientTags;
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.core.WritableRegistry;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Items;
 
@@ -31,7 +33,8 @@ public class ClientOnlyModInitializer implements ClientModInitializer {
         }
 
         // Register the client mod screens
-        MenuScreens.register(ModScreens.MENU, LecternEnchantedBookViewScreen::new);
+        MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN,
+                ModScreens.MENU, LecternEnchantedBookViewScreen::new);
 
         // Register the client payload listener
         ModPayloadListeners.registerModPayloadListeners();

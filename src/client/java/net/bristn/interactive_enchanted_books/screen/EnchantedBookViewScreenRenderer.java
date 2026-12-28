@@ -11,17 +11,20 @@ import net.bristn.interactive_enchanted_books.screen.data.LecternScreenPageData;
 import net.bristn.interactive_enchanted_books.screen.data.LecternScreenSupportedIconData;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.client.gui.ActiveTextCollector;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.TextAlignment;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
+import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.SpriteSet;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Items;
 
 /**
@@ -52,7 +55,7 @@ public class EnchantedBookViewScreenRenderer {
             "textures/gui/echo_book.png");
 
     private final Screen screen;
-    private final Map<Identifier, SpriteSet> particleSpriteSets;
+    private final Map<ResourceKey<ParticleProvider<?>>, SpriteSet> particleSpriteSets;
 
     public static final int INFO_PANEL_WIDTH = 48;
 
@@ -74,7 +77,7 @@ public class EnchantedBookViewScreenRenderer {
         }
 
         var texture = page.isEcho() ? ECHO_BOOK_LOCATION : BOOK_LOCATION;
-        graphics.blit(RenderPipelines.GUI_TEXTURED, texture, screen.width / 2 - 256, 2, 0.0F, 0.0F, 512, 192, 512, 256);
+        graphics.blit(GuiPipeline.TEXTURED, texture, screen.width / 2 - 256, 2, 0.0F, 0.0F, 512, 192, 512, 256);
     }
 
     /**
@@ -148,9 +151,10 @@ public class EnchantedBookViewScreenRenderer {
     private void drawParticleTexture(GuiGraphicsExtractor graphics, int x, int y, Identifier particleId, Component tooltip,
             int mouseX, int mouseY) {
         var iconSize = 16;
+        var particleKey = ResourceKey.create(ClientRegistries.PARTICLE_PROVIDER, particleId);
 
         // Draw the particle texture
-        var spriteSet = particleSpriteSets.get(particleId);
+        var spriteSet = particleSpriteSets.get(particleKey);
         var sprite = spriteSet.first();
         graphics.blit(sprite.atlasLocation(), //
                 x, y, // Top left position
@@ -253,7 +257,7 @@ public class EnchantedBookViewScreenRenderer {
 
         // Draw the icon itself
         var icon = data.texture();
-        graphics.blit(RenderPipelines.GUI_TEXTURED, icon, x, y, 0.0F, 0.0F, ICON_SIZE, ICON_SIZE, ICON_SIZE, ICON_SIZE);
+        graphics.blit(GuiPipeline.TEXTURED, icon, x, y, 0.0F, 0.0F, ICON_SIZE, ICON_SIZE, ICON_SIZE, ICON_SIZE);
     }
 
     /**
@@ -270,7 +274,7 @@ public class EnchantedBookViewScreenRenderer {
         }
 
         var tooltip = new LecternScreenTooltipComponent(data.title(), data.tooltipItems());
-        graphics.tooltip(screen.getFont(), List.of(tooltip), mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, false);
+        graphics.tooltip(screen.getFont(), List.of(tooltip), mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, 0);
         return true;
     }
 

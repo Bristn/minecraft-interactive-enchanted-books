@@ -16,7 +16,6 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
-import net.minecraft.util.Mth;
 
 public class EnchantedBookViewScreen extends Screen {
     private static final Component TITLE = Component.translatable("book.view.title");
@@ -56,13 +55,13 @@ public class EnchantedBookViewScreen extends Screen {
 
     public void setBookAccess(EnchantedBookAccess bookAccess) {
         this.bookAccess = bookAccess;
-        this.currentPage = Mth.clamp(this.currentPage, 0, bookAccess.getPageCount());
+        this.currentPage = Math.clamp(this.currentPage, 0, bookAccess.getPageCount());
         this.updateButtonVisibility();
     }
 
     public boolean setPage(int page) {
-        int clampedPage = Mth.clamp(page, 0, this.bookAccess.getPageCount() - 1);
-        this.particleInfoButton.visible = CommonModInitializer.isInstalledOnServer;
+        int clampedPage = Math.clamp(page, 0, this.bookAccess.getPageCount() - 1);
+        this.particleInfoButton.setVisible(CommonModInitializer.isInstalledOnServer);
 
         if (clampedPage != this.currentPage) {
             this.currentPage = clampedPage;
@@ -86,8 +85,8 @@ public class EnchantedBookViewScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractBackground(graphics, mouseX, mouseY, a);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
 
         if (renderer != null) {
             var page = this.bookAccess.getPage(this.currentPage);
@@ -96,8 +95,8 @@ public class EnchantedBookViewScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractRenderState(graphics, mouseX, mouseY, a);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
 
         if (currentPage == -1 || renderer == null) {
             return;
@@ -108,6 +107,8 @@ public class EnchantedBookViewScreen extends Screen {
             return;
         }
 
+        var mouseX = graphics.mouseX();
+        var mouseY = graphics.mouseX();
         var page = pages.get(this.currentPage);
         this.echoInfoPanel.drawPanel(graphics, mouseX, mouseY, this.width);
         this.particleInfoPanel.drawPanel(graphics, mouseX, mouseY, this.width, page.particleId());
@@ -215,8 +216,8 @@ public class EnchantedBookViewScreen extends Screen {
      * Show & hide the page buttons based on the current page and number of total pages
      */
     private void updateButtonVisibility() {
-        this.forwardButton.visible = this.currentPage < this.getNumPages() - 1;
-        this.backButton.visible = this.currentPage > 0;
+        this.forwardButton.setVisible(this.currentPage < this.getNumPages() - 1);
+        this.backButton.setVisible(this.currentPage > 0);
     }
 
     /**

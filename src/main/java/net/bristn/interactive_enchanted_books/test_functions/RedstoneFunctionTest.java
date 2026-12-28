@@ -5,7 +5,6 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.LecternBlockEntity;
-import net.minecraft.world.phys.Vec3;
 import net.bristn.interactive_enchanted_books.gamerules.ModGameRules;
 import net.bristn.interactive_enchanted_books.test_utilities.TestFunctionHelper;
 import net.bristn.interactive_enchanted_books.test_utilities.TestFunctionOrder;

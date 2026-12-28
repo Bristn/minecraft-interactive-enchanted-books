@@ -14,7 +14,6 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.ItemTags;
-import net.minecraft.util.Mth;
 import net.minecraft.world.Container;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -208,7 +207,7 @@ public abstract class LecternBlockEntityMixin extends BlockEntity implements Wor
     }
 
     private void setEnchantedBookPage(int page) {
-        int newPage = Mth.clamp(page, 0, this.pageCount - 1);
+        int newPage = Math.clamp(page, 0, this.pageCount - 1);
         if (newPage != this.page) {
             this.page = newPage;
             this.setChanged();
@@ -230,7 +229,7 @@ public abstract class LecternBlockEntityMixin extends BlockEntity implements Wor
     @Inject(method = "setPage", at = @At("HEAD"), cancellable = true)
     public void setRegularBookPage(final int page, CallbackInfo method) {
         // Original code from LecternBlockEntity
-        int newPage = Mth.clamp(page, 0, this.pageCount - 1);
+        int newPage = Math.clamp(page, 0, this.pageCount - 1);
         if (newPage != this.page) {
             this.page = newPage;
             this.setChanged();
@@ -294,7 +293,7 @@ public abstract class LecternBlockEntityMixin extends BlockEntity implements Wor
         }
 
         this.pageCount = getPageCount();
-        this.page = Mth.clamp(input.getIntOr("Page", 0), 0, this.pageCount - 1);
+        this.page = Math.clamp(input.getIntOr("Page", 0), 0, this.pageCount - 1);
     }
 
     @Inject(method = "setBook", at = @At("TAIL"), cancellable = true)

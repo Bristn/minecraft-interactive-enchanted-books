@@ -7,7 +7,7 @@ import net.bristn.interactive_enchanted_books.utility.interfaces.LecternAccess;
 import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -42,7 +42,7 @@ public abstract class BlockEntityMixin {
     public abstract BlockPos getBlockPos();
 
     @Shadow
-    public abstract CompoundTag saveWithoutMetadata(HolderLookup.Provider registryLookup);
+    public abstract CompoundTag saveWithoutMetadata(final HolderGetter.Provider registries);
 
     /**
      * The default networking does not send the full book item to the clients. Update the method to send
@@ -82,7 +82,7 @@ public abstract class BlockEntityMixin {
      */
     @Inject(method = "getUpdateTag", at = @At("HEAD"), cancellable = true)
     private void addInitialNbt(CallbackInfoReturnable<CompoundTag> method,
-            @Local(argsOnly = true) HolderLookup.Provider registryLookup) {
+            @Local(argsOnly = true) HolderGetter.Provider registryLookup) {
         var blockEntity = (BlockEntity) (Object) this;
         if (blockEntity instanceof LecternBlockEntity == false) {
             return;

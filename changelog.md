@@ -1,1 +1,1 @@
-- Make tests executable in game using `/test run interactive_enchanted_books:\*`
+- Update to Minecraft 26.4
